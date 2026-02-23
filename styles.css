@@ -1,0 +1,73 @@
+:root {
+  --bg: #060b1a;
+  --panel: #0f172a;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #26364f;
+  --brand: #38bdf8;
+  --brand-2: #34d399;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #111b37, var(--bg));
+}
+.hero { text-align: center; padding: 2rem 1rem 1rem; }
+.hero p { color: var(--muted); }
+.container { width: min(980px, 94%); margin: 0 auto 2.5rem; display: grid; gap: 1rem; }
+
+.card {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+}
+.hidden { display: none; }
+ul { margin: 0.4rem 0 0.2rem 1rem; }
+
+.model-status { font-size: 0.92rem; color: #fbbf24; }
+.model-status.ready { color: var(--brand-2); }
+
+.grid-form { display: grid; gap: 0.7rem; }
+label { display: grid; gap: 0.35rem; color: var(--muted); }
+input, select, button {
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+}
+input, select { border: 1px solid #334155; background: #0b1223; color: var(--text); }
+button { border: 0; cursor: pointer; background: var(--brand); color: #032036; font-weight: 700; }
+button:hover { opacity: 0.92; }
+button.secondary { background: transparent; border: 1px solid #475569; color: var(--text); }
+
+.quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+#questionText { font-size: 1.08rem; }
+.options { display: grid; gap: 0.55rem; }
+.options button { text-align: left; background: #172235; color: var(--text); border: 1px solid #334155; }
+.options button.active { border-color: var(--brand-2); background: #043b30; }
+.quiz-actions { margin-top: 0.9rem; display: flex; justify-content: space-between; }
+
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; }
+.score-card { background: #0b1223; border: 1px solid #334155; border-radius: 12px; padding: 0.65rem; }
+.bar { margin-top: 0.35rem; height: 8px; border-radius: 999px; background: #1f2937; overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+
+.roadmap-wrap { display: grid; gap: 0.7rem; }
+.roadmap { background: #0b1223; border: 1px solid #334155; border-radius: 12px; padding: 0.7rem; }
+.roadmap ol { margin-left: 1rem; }
+
+.resource-manager { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.7rem; }
+.resource-box { border: 1px solid #334155; border-radius: 10px; padding: 0.65rem; background: #0b1223; }
+.resource-box h4 { margin: 0 0 0.4rem; }
+.resource-list { padding-left: 1rem; margin: 0 0 0.45rem; }
+.resource-list a { color: #7dd3fc; }
+.resource-form { display: flex; gap: 0.45rem; }
+.resource-form input { flex: 1; }
+
+@media (max-width: 650px) {
+  .quiz-actions { gap: 0.7rem; }
+  .quiz-actions button { width: 100%; }
+}
