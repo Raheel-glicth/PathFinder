@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathFinder AI | Student Career Stream Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>PathFinder AI</h1>
+    <p>Find your best stream using meaningful questions + a trainable ML model.</p>
+  </header>
+
+  <main class="container">
+    <section class="card intro-card">
+      <h2>How this works</h2>
+      <ul>
+        <li>18 connected questions (10 core + 8 adaptive questions)</li>
+        <li>Weighted ML scoring across Frontend, Backend, DevOps, Data Science, UI/UX, and Mobile</li>
+        <li>Roadmap + resources based on your top matches</li>
+        <li>You can add your own links/resources any time</li>
+      </ul>
+      <p id="modelStatus" class="model-status">Loading ML weights…</p>
+    </section>
+
+    <section id="setupCard" class="card">
+      <h2>Start assessment</h2>
+      <form id="setupForm" class="grid-form">
+        <label>
+          Your name
+          <input id="studentName" type="text" required placeholder="e.g. Priya" />
+        </label>
+        <label>
+          Daily study time
+          <select id="dailyTime" required>
+            <option value="">Select one</option>
+            <option value="1">~1 hour/day</option>
+            <option value="2">~2 hours/day</option>
+            <option value="3">~3 hours/day</option>
+            <option value="4">4+ hours/day</option>
+          </select>
+        </label>
+        <button type="submit">Begin</button>
+      </form>
+    </section>
+
+    <section id="quizCard" class="card hidden">
+      <div class="quiz-top">
+        <h2 id="questionType">Core Question</h2>
+        <span id="questionCounter"></span>
+      </div>
+      <p id="questionText"></p>
+      <div id="options" class="options"></div>
+      <div class="quiz-actions">
+        <button id="prevBtn" type="button" class="secondary">Previous</button>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <h2 id="resultTitle"></h2>
+      <p id="resultMeta"></p>
+      <div id="scoreGrid" class="score-grid"></div>
+      <h3>Your top roadmaps</h3>
+      <div id="roadmapWrap" class="roadmap-wrap"></div>
+      <button id="restartBtn" type="button" class="secondary">Retake</button>
+    </section>
+
+    <section class="card">
+      <h2>Manage your own resources</h2>
+      <p>Add links for each stream. These are saved in your browser.</p>
+      <div id="resourceManager" class="resource-manager"></div>
+    </section>
+  </main>
+
+  <template id="resourceTemplate">
+    <article class="resource-box">
+      <h4></h4>
+      <ul class="resource-list"></ul>
+      <form class="resource-form">
+        <input name="url" type="url" placeholder="https://..." required />
+        <button type="submit">Add</button>
+      </form>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

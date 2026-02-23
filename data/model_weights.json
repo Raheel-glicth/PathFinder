@@ -1,0 +1,13 @@
+{
+  "source": "fallback-sample (network blocked)",
+  "trained_at": "2026-02-23T16:05:25.705445+00:00",
+  "rows": 14,
+  "field_bias": {
+    "Frontend": 2.316,
+    "Backend": 2.316,
+    "DevOps": 2.316,
+    "Data Science": 2.316,
+    "UI/UX": 2.036,
+    "Mobile Development": 2.316
+  }
+}
